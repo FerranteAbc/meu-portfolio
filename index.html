@@ -88,7 +88,7 @@
           <h1 id="titulo-resumo">Pedro Henrique Ferrante Prado</h1>
           <p class="hero__role">Analista de Sistemas em formação em Defesa Cibernética, com foco em blue team</p>
           <p class="hero__typed" aria-hidden="true"><span class="typed__text" data-typed="Blue team: detecção e resposta|Analista de Sistemas|Defesa Cibernética na FIAP|Análise de logs e de tráfego|Forense digital e DFIR|Pentest como base ofensiva">Blue team: detecção e resposta</span></p>
-          <p class="hero__lead">Atuo em suporte e infraestrutura de TI desde 2022 e estudo Defesa Cibernética na FIAP. Meu foco é blue team: detecção, análise de logs e de tráfego, forense e resposta a incidentes, com base ofensiva em pentest. Tudo está documentado em repositórios públicos: mais de 60 desafios de CTF e uma avaliação de segurança web com achados em CVSS v3.1.</p>
+          <p class="hero__lead">Atuo em suporte e infraestrutura de TI desde 2022 e estudo Defesa Cibernética na FIAP. Meu foco é blue team: detecção, análise de logs e de tráfego, forense e resposta a incidentes, com base ofensiva em pentest. Tudo está documentado em repositórios públicos: mais de 60 desafios de CTF, uma avaliação de segurança web com achados em CVSS v3.1 e um app mobile próprio, o Merreca, desenvolvido com segurança desde o projeto.</p>
 
           <div class="actions">
             <a class="btn btn--solid" href="Curriculo-Pedro-Henrique-Ferrante-Prado.pdf" download>Baixar currículo (PDF)</a>
@@ -312,6 +312,24 @@ curl -o /dev/null -s -w "%{http_code}\n" https://<span class="redact" title="Hos
         <div class="projects">
           <article class="project">
             <div class="project__head">
+              <h3>Merreca: app mobile de controle de gastos com segurança desde o projeto</h3>
+              <p class="project__meta">Projeto pessoal em React Native, em uso diário como APK no Android</p>
+            </div>
+            <div class="project__body">
+              <ul class="plain">
+                <li>Modelagem de ameaças com STRIDE: 12 ameaças mapeadas, com mitigação e risco residual de cada uma, documentadas no <code>SEGURANCA.md</code>.</li>
+                <li>Dados em repouso: banco SQLite cifrado com SQLCipher (AES-256). A chave de 256 bits é gerada no aparelho e fica no Android Keystore, sem senha para o usuário digitar.</li>
+                <li>Backup criptografado com AES-256-GCM e chave derivada da senha por scrypt. Testei que senha errada e arquivo adulterado são recusados.</li>
+                <li>Superfície de ataque reduzida: desbloqueio por biometria, <code>FLAG_SECURE</code> contra prints, app fora do backup automático do Android (<code>allowBackup=false</code>) e permissões desnecessárias bloqueadas.</li>
+                <li>Código: 100% das consultas SQL parametrizadas (auditado), funcionamento offline e 42 testes automatizados das regras de negócio. Inclui um roteiro de pentest do backend (<code>PENTEST.md</code>).</li>
+              </ul>
+              <p class="stack"><strong>Ferramentas:</strong> React Native, Expo, TypeScript, SQLite com SQLCipher, Android Keystore, ESLint, EAS Build.</p>
+              <p><a href="https://github.com/FerranteAbc/merreca" target="_blank" rel="noopener noreferrer">Ver o código e o modelo de ameaças no GitHub</a></p>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project__head">
               <h3>CTF Global Solution FIAP (3º semestre): 15 desafios de forense digital e DFIR</h3>
               <p class="project__meta">Global Solution de nov/2026, com um write-up por desafio</p>
             </div>
@@ -458,6 +476,11 @@ curl -o /dev/null -s -w "%{http_code}\n" https://<span class="redact" title="Hos
               <th scope="row">Engenharia reversa e IoT</th>
               <td data-label="O que faço">Extração e análise de firmware, leitura de dumps de EEPROM e de logs UART, análise estática de scripts e binários.</td>
               <td data-label="Ferramentas e referências">binwalk, unsquashfs, dd, strings, xxd, QEMU, OWASP IoTGoat</td>
+            </tr>
+            <tr>
+              <th scope="row">Desenvolvimento seguro</th>
+              <td data-label="O que faço">Modelagem de ameaças (STRIDE), criptografia de dados em repouso, gestão de chaves, consultas parametrizadas, redução de permissões e testes automatizados.</td>
+              <td data-label="Ferramentas e referências">React Native, TypeScript, SQLCipher, Android Keystore, AES-256-GCM, scrypt, ESLint</td>
             </tr>
             <tr>
               <th scope="row">Automação e governança</th>
