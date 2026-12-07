@@ -317,7 +317,7 @@ curl -o /dev/null -s -w "%{http_code}\n" https://<span class="redact" title="Hos
             </div>
             <div class="project__body">
               <ul class="plain">
-                <li>Modelagem de ameaças com STRIDE: 9 ameaças mapeadas, com mitigação e risco residual de cada uma, documentadas no <code>SEGURANCA.md</code>.</li>
+                <li>Modelagem de ameaças com STRIDE: 10 ameaças mapeadas, com mitigação e risco residual de cada uma, documentadas no <code>SEGURANCA.md</code>.</li>
                 <li>Dados em repouso: banco SQLite cifrado com SQLCipher (AES-256). A chave de 256 bits é gerada no aparelho e fica no Android Keystore, sem senha para o usuário digitar.</li>
                 <li>Backup criptografado com AES-256-GCM e chave derivada da senha por scrypt. Testei que senha errada e arquivo adulterado são recusados.</li>
                 <li>Superfície de ataque reduzida: desbloqueio por biometria, <code>FLAG_SECURE</code> contra prints, app fora do backup automático do Android (<code>allowBackup=false</code>) e permissões desnecessárias bloqueadas.</li>
