@@ -88,7 +88,7 @@
           <h1 id="titulo-resumo">Pedro Henrique Ferrante Prado</h1>
           <p class="hero__role">Analista de Sistemas em formação em Defesa Cibernética, com foco em blue team</p>
           <p class="hero__typed" aria-hidden="true"><span class="typed__text" data-typed="Blue team: detecção e resposta|Analista de Sistemas|Defesa Cibernética na FIAP|Análise de logs e de tráfego|Forense digital e DFIR|Pentest como base ofensiva">Blue team: detecção e resposta</span></p>
-          <p class="hero__lead">Atuo em suporte e infraestrutura de TI desde 2022 e estudo Defesa Cibernética na FIAP. Meu foco é blue team: detecção, análise de logs e de tráfego, forense e resposta a incidentes, com base ofensiva em pentest. Tudo está documentado em repositórios públicos: mais de 60 desafios de CTF, uma avaliação de segurança web com achados em CVSS v3.1 e um app mobile próprio, o Merreca, desenvolvido com segurança desde o projeto.</p>
+          <p class="hero__lead">Atuo em suporte e infraestrutura de TI desde 2022 e estudo Defesa Cibernética na FIAP. Meu foco é blue team: detecção, análise de logs e de tráfego, forense e resposta a incidentes, com base ofensiva em pentest. Tudo está documentado em repositórios públicos: mais de 60 desafios de CTF, uma avaliação de segurança web com achados em CVSS v3.1, um laboratório de detecção com Wazuh e um app mobile próprio, o Merreca, desenvolvido com segurança desde o projeto.</p>
 
           <div class="actions">
             <a class="btn btn--solid" href="Curriculo-Pedro-Henrique-Ferrante-Prado.pdf" download>Baixar currículo (PDF)</a>
@@ -169,7 +169,7 @@
         <dl class="duties">
           <div class="duty">
             <dt>Detecção</dt>
-            <dd>Triagem de logs de autenticação, de acesso web e de eventos do Windows (<code>.evtx</code>, incluindo Sysmon) para achar força bruta, varreduras automatizadas e movimentação lateral. Snort e Suricata em laboratório.</dd>
+            <dd>Triagem de logs de autenticação, de acesso web e de eventos do Windows (<code>.evtx</code>, incluindo Sysmon) para achar força bruta, varreduras automatizadas e movimentação lateral. Laboratório de SIEM com Wazuh (regras de correlação, mapeamento MITRE e resposta ativa), além de Snort e Suricata.</dd>
           </div>
           <div class="duty">
             <dt>Análise e forense</dt>
@@ -194,7 +194,7 @@
           <li class="is-covered"><strong>Persistência</strong><span>T1053, scripts de boot e listeners ocultos</span><span class="sr-only">Com write-up.</span></li>
           <li><strong>Escalonamento de privilégios</strong><span class="sr-only">Sem write-up ainda.</span></li>
           <li class="is-covered"><strong>Evasão de defesa</strong><span>Desofuscação de Base64, hex e ruído injetado, e timestomping em NTFS</span><span class="sr-only">Com write-up.</span></li>
-          <li class="is-covered"><strong>Acesso a credenciais</strong><span>Força bruta SSH em <code>auth.log</code> e hashes quebrados em laboratório</span><span class="sr-only">Com write-up.</span></li>
+          <li class="is-covered"><strong>Acesso a credenciais</strong><span>Força bruta SSH em <code>auth.log</code> e detectada no Wazuh (T1110), e hashes quebrados em laboratório</span><span class="sr-only">Com write-up.</span></li>
           <li class="is-covered"><strong>Descoberta</strong><span>T1087, enumeração de contas e de serviços</span><span class="sr-only">Com write-up.</span></li>
           <li class="is-covered"><strong>Movimento lateral</strong><span>SMB, WinRM e RDP em logs <code>.evtx</code></span><span class="sr-only">Com write-up.</span></li>
           <li><strong>Coleta</strong><span class="sr-only">Sem write-up ainda.</span></li>
@@ -202,7 +202,7 @@
           <li class="is-covered"><strong>Exfiltração</strong><span>Tunelamento DNS e HTTP POST</span><span class="sr-only">Com write-up.</span></li>
           <li><strong>Impacto</strong><span class="sr-only">Sem write-up ainda.</span></li>
         </ul>
-        <p class="note">Destacadas: táticas com write-up no GitHub. As técnicas citadas por ID são T1059, T1053 e T1087. Tracejadas: ainda sem write-up.</p>
+        <p class="note">Destacadas: táticas com write-up no GitHub. As técnicas citadas por ID são T1059, T1053, T1087 e T1110. Tracejadas: ainda sem write-up.</p>
       </section>
 
       <!-- PROJETOS -->
@@ -310,6 +310,24 @@ curl -o /dev/null -s -w "%{http_code}\n" https://<span class="redact" title="Hos
         </article>
 
         <div class="projects">
+          <article class="project">
+            <div class="project__head">
+              <h3>Laboratório de detecção com Wazuh (SIEM) e resposta ativa</h3>
+              <p class="project__meta">Hyper-V em rede isolada, Fase 1 concluída e documentada com evidências</p>
+            </div>
+            <div class="project__body">
+              <ul class="plain">
+                <li>Ambiente: três VMs numa rede interna isolada, com o Wazuh 4.14 (manager, indexer e dashboard) em Ubuntu Server, um alvo Linux monitorado por agente e uma Kali como atacante.</li>
+                <li>Ataque e detecção: dicionário com Hydra contra o SSH do alvo. O Wazuh gerou a regra 5760 (falha individual, nível 5) e a regra de correlação 40112 (várias falhas seguidas de sucesso, nível 12), a partir do log do <code>sshd</code> enviado pelo agente.</li>
+                <li>Mapeamento MITRE ATT&amp;CK: T1110.001 e T1078. Registrei também uma limitação: a regra 5760 marca T1021.004 (movimento lateral) por associação genérica ao grupo <code>sshd</code>, o que não corresponde a movimento lateral neste caso.</li>
+                <li>Resposta: Active Response com <code>firewall-drop</code>, acionado pela regra 40112, bloqueia o IP de origem no <code>iptables</code> por 600 segundos. Confirmei a regra DROP e o timeout de uma nova tentativa de SSH. Como a 40112 dispara depois do login bem-sucedido, a resposta corta o acesso pós-comprometimento, sem impedir o primeiro login.</li>
+                <li>Próxima fase: VM Windows com Sysmon e agente Wazuh, simulando técnicas com Atomic Red Team.</li>
+              </ul>
+              <p class="stack"><strong>Ferramentas:</strong> Wazuh 4.14, Hyper-V, Ubuntu Server 24.04, Kali Linux, Hydra, iptables, MITRE ATT&amp;CK.</p>
+              <p><a href="https://github.com/FerranteAbc/lab-soc-wazuh" target="_blank" rel="noopener noreferrer">Ver o laboratório e o write-up no GitHub</a></p>
+            </div>
+          </article>
+
           <article class="project">
             <div class="project__head">
               <h3>Merreca: app mobile de controle de gastos com segurança desde o projeto</h3>
