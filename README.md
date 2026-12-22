@@ -1,6 +1,6 @@
 # Portfólio de Pedro Henrique Ferrante Prado
 
-Portfólio técnico com foco em blue team, publicado em https://ferranteabc.github.io/meu-portfolio/
+Portfólio técnico de segurança da informação (defesa, pentest e desenvolvimento seguro), publicado em https://ferranteabc.github.io/meu-portfolio/
 
 É um site estático em HTML, CSS e JavaScript, sem dependências externas, sem cookies nem rastreadores e com política de segurança de conteúdo (CSP) restritiva.
 
