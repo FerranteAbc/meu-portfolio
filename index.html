@@ -313,6 +313,60 @@ curl -o /dev/null -s -w "%{http_code}\n" https://<span class="redact" title="Hos
           <p class="case__link"><a href="https://github.com/FerranteAbc/Cyber-Defense-Project" target="_blank" rel="noopener noreferrer">Ler o relatório completo no GitHub</a></p>
         </article>
 
+        <article class="case feature" aria-labelledby="merreca-titulo">
+          <div class="feature__top">
+            <div class="feature__intro">
+              <h3 id="merreca-titulo">Merreca: app Android de controle de gastos, offline e com banco cifrado</h3>
+              <p class="case__meta">Projeto pessoal, desenvolvido com apoio de IA (Claude Code)</p>
+              <p class="status"><strong class="status__tag">Em breve na Google Play</strong> <span>Hoje roda como APK no Android, em uso diário.</span></p>
+              <p class="measure">Reúne contas, cartões e vencimentos sem cadastro e sem servidor. Os dados ficam num banco cifrado no próprio celular.</p>
+            </div>
+            <figure class="shots">
+              <div class="shots__row">
+                <img src="merreca-inicio.webp" width="440" height="845" loading="lazy" decoding="async" alt="Tela Início do Merreca: saldo geral, entradas e saídas do mês, com os valores ocultos, e atalhos para Agenda, Cartões, Evolução e Conquistas">
+                <img src="merreca-planejar.webp" width="440" height="845" loading="lazy" decoding="async" alt="Tela Planejar do Merreca: Agenda em destaque e cartões de ferramentas como Assinaturas, Patrimônio, Simuladores e Visão anual">
+              </div>
+              <figcaption>Telas Início e Planejar, com os valores ocultos pelo próprio app.</figcaption>
+            </figure>
+            <div class="feature__list">
+              <h4>O que o app faz</h4>
+              <ul class="plain">
+                <li><strong>Contas e cartões:</strong> saldo por conta, fatura com fechamento e vencimento, compras parceladas.</li>
+                <li><strong>Planejamento:</strong> limite mensal por categoria, metas de economia, gastos fixos lançados sozinhos e busca de assinaturas.</li>
+                <li><strong>Agenda:</strong> boletos e faturas do mês, com lembretes no celular.</li>
+                <li><strong>Análise:</strong> relatório por categoria, nota mensal de 0 a 100, patrimônio e exportação em CSV e PDF.</li>
+                <li><strong>Widget:</strong> saldo, entradas e saídas do mês na tela inicial do Android.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="feature__cols">
+            <div>
+              <h4>Como foi construído</h4>
+              <ul class="plain">
+                <li><strong>Assistente por texto:</strong> entende “uber 27” ou “tênis 600 em 3x” e responde perguntas sobre os gastos. É um interpretador de regras em TypeScript, sem API nem modelo de IA pago.</li>
+                <li><strong>Módulo nativo em Kotlin:</strong> com a permissão do usuário, lê avisos de uma lista fixa de apps de banco e carteira e lança a compra em segundo plano. Acima de R$&nbsp;5.000, pede conferência.</li>
+                <li><strong>Dados:</strong> SQLite com migrações versionadas, para atualizar o app sem perder o histórico, e valores em centavos inteiros, que evitam erro de arredondamento.</li>
+                <li><strong>Offline:</strong> o código do app não faz chamadas de rede. Lembretes e widget funcionam no próprio aparelho.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Segurança desde o projeto</h4>
+              <ul class="plain">
+                <li><strong>Modelo de ameaças STRIDE:</strong> 16 ameaças, com mitigação e risco residual, no <code>SEGURANCA.md</code>.</li>
+                <li><strong>Dados em repouso:</strong> SQLCipher (AES-256), com chave de 256 bits gerada no aparelho e guardada no Android Keystore.</li>
+                <li><strong>Backup:</strong> AES-256-GCM com chave derivada da senha por scrypt. Senha errada ou arquivo adulterado são recusados.</li>
+                <li><strong>Acesso:</strong> biometria ou PIN, com espera progressiva contra força bruta, registro de tentativas e PIN de disfarce, que abre um banco vazio.</li>
+                <li><strong>Superfície de ataque:</strong> bloqueio de prints opcional (<code>FLAG_SECURE</code>), <code>allowBackup=false</code>, permissões desnecessárias bloqueadas e dados do usuário no SQL só por parâmetros.</li>
+                <li><strong>Teste:</strong> roteiro de pentest do APK com MobSF, apktool e adb, no <code>PENTEST.md</code>.</li>
+              </ul>
+            </div>
+          </div>
+
+          <p class="stack"><strong>Ferramentas:</strong> React Native, Expo, TypeScript, Kotlin, SQLite com SQLCipher, Android Keystore, ESLint, EAS Build, Claude Code.</p>
+          <p class="case__link"><a href="https://github.com/FerranteAbc/merreca" target="_blank" rel="noopener noreferrer">Ver o código e o modelo de ameaças no GitHub</a></p>
+        </article>
+
         <div class="projects">
           <article class="project">
             <div class="project__head">
@@ -329,24 +383,6 @@ curl -o /dev/null -s -w "%{http_code}\n" https://<span class="redact" title="Hos
               </ul>
               <p class="stack"><strong>Ferramentas:</strong> Wazuh 4.14, Hyper-V, Ubuntu Server 24.04, Kali Linux, Hydra, iptables, MITRE ATT&amp;CK.</p>
               <p><a href="https://github.com/FerranteAbc/lab-soc-wazuh" target="_blank" rel="noopener noreferrer">Ver o laboratório e o write-up no GitHub</a></p>
-            </div>
-          </article>
-
-          <article class="project">
-            <div class="project__head">
-              <h3>Merreca: app mobile de controle de gastos com segurança desde o projeto</h3>
-              <p class="project__meta">Projeto pessoal em React Native, desenvolvido com apoio de IA (Claude Code), em uso diário como APK no Android</p>
-            </div>
-            <div class="project__body">
-              <ul class="plain">
-                <li>Modelagem de ameaças com STRIDE: 16 ameaças mapeadas, com mitigação e risco residual de cada uma, documentadas no <code>SEGURANCA.md</code>.</li>
-                <li>Dados em repouso: banco SQLite cifrado com SQLCipher (AES-256). A chave de 256 bits é gerada no aparelho e fica no Android Keystore, sem senha para o usuário digitar.</li>
-                <li>Backup criptografado com AES-256-GCM e chave derivada da senha por scrypt. Testei que senha errada e arquivo adulterado são recusados.</li>
-                <li>Superfície de ataque reduzida: desbloqueio por biometria ou PIN (hash scrypt e espera progressiva contra força bruta), PIN de disfarce que abre um banco vazio em caso de coação, registro de tentativas de desbloqueio, <code>FLAG_SECURE</code> contra prints, app fora do backup automático do Android (<code>allowBackup=false</code>) e permissões desnecessárias bloqueadas.</li>
-                <li>Código: 100% das consultas SQL parametrizadas (auditado), app 100% offline, sem servidor nem chamadas de rede, e proteção contra CSV injection na exportação. Inclui um roteiro de pentest do APK com MobSF, apktool e adb (<code>PENTEST.md</code>).</li>
-              </ul>
-              <p class="stack"><strong>Ferramentas:</strong> React Native, Expo, TypeScript, SQLite com SQLCipher, Android Keystore, ESLint, EAS Build.</p>
-              <p><a href="https://github.com/FerranteAbc/merreca" target="_blank" rel="noopener noreferrer">Ver o código e o modelo de ameaças no GitHub</a></p>
             </div>
           </article>
 

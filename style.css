@@ -518,6 +518,54 @@ h4 {
   user-select: none;
 }
 
+/* Projeto em destaque: app Merreca (usa o painel de .case) */
+.feature__top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 21rem);
+  grid-template-rows: auto 1fr;
+  gap: 0 2.5rem;
+}
+.feature .shots { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+.feature__list { grid-column: 1; }
+.feature__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2.5rem;
+}
+.feature .plain { font-size: 0.97rem; }
+.feature .plain strong { color: var(--ink); font-weight: 650; }
+.feature .stack { margin-top: 1.75rem; }
+.feature .case__link { margin-top: 0.85rem; }
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.95rem;
+  color: var(--ink-2);
+}
+.status__tag {
+  padding: 0.3rem 0.7rem;
+  border: 1.5px solid var(--accent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  color: var(--accent);
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.shots__row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+.shots img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--rule-strong);
+  border-radius: 10.5% / 5.5%;
+}
+.shots figcaption { margin-top: 0.75rem; font-size: 0.88rem; line-height: 1.45; color: var(--muted); }
+
 /* Demais projetos */
 .projects { margin-top: 3rem; border-top: 1px solid var(--rule-strong); }
 .project {
@@ -779,6 +827,8 @@ h4 {
   .score { grid-column: 2; max-width: 14rem; }
 
   .project { grid-template-columns: 1fr; }
+  .feature__top, .feature__cols { grid-template-columns: 1fr; }
+  .feature .shots { grid-column: 1; grid-row: auto; max-width: 24rem; margin-top: 1.75rem; }
   .job { grid-template-columns: 1fr; gap: 0.25rem; }
   .ficha__row { grid-template-columns: 1fr; gap: 0.15rem; }
   .duty { grid-template-columns: 1fr; gap: 0.25rem; }
@@ -1033,6 +1083,8 @@ h4 {
   .section { margin-top: 2rem; break-inside: auto; }
   .case, .project, .job, .finding { break-inside: avoid; }
   .case { border: 0; padding: 0; }
+  .feature__top { grid-template-columns: minmax(0, 1fr) 13rem; }
+  .feature .shots { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; }
   a { color: #000; }
   .contact a[href^="http"]::after,
   .project a[href^="http"]::after,

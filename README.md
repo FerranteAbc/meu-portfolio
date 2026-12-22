@@ -8,6 +8,7 @@ Portfólio técnico de segurança da informação (defesa, pentest e desenvolvim
 
 - `index.html`, `style.css` e `script.js`: o site.
 - `Curriculo-Pedro-Henrique-Ferrante-Prado.pdf`: currículo, versão pública sem telefone.
+- `merreca-inicio.webp` e `merreca-planejar.webp`: telas do app Merreca, com os valores ocultos.
 - `og-image.png`: imagem de preview quando o link é compartilhado.
 - `site.webmanifest` e os ícones: metadados do site.
 

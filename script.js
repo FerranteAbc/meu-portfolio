@@ -96,7 +96,7 @@
   var RISE = [
     ".ficha__row", ".section__intro", ".duty", ".subhead", ".note",
     ".case h3", ".case__meta", ".case .measure", ".case h4", ".finding", ".phases li",
-    ".case .plain", ".case .code", ".case__link", ".project",
+    ".case .plain", ".case .code", ".case .stack", ".case__link", ".status", ".shots", ".project",
     ".matrix tbody tr", ".job", ".degree", ".ledger li", ".contact__mail", ".contact .actions"
   ].join(",");
 
